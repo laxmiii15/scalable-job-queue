@@ -124,6 +124,13 @@ Notes on the wiring:
 - **Concurrency vs workers.** `concurrency` scales I/O-bound work within a process; more *processes* scale across CPU cores and machines. The benchmark shows the latter; combine both in production.
 - **Idempotency keys need a TTL policy.** The `processed` set grows unbounded here for clarity — in production, expire keys or use a dedicated store with retention matched to your redelivery window.
 
+## Part of a series — production scaling patterns in NestJS
+
+- [million-row-pagination](https://github.com/laxmiii15/million-row-pagination) — keyset vs offset pagination over 1M Postgres rows
+- [distributed-rate-limiter](https://github.com/laxmiii15/distributed-rate-limiter) — atomic rate limiting across instances via Redis Lua
+- [million-row-ingestion](https://github.com/laxmiii15/million-row-ingestion) — memory-safe bulk ingestion (streaming COPY + idempotent upsert)
+- [scalable-job-queue](https://github.com/laxmiii15/scalable-job-queue) — BullMQ retries, dead-letter queue, horizontal worker scaling
+
 ## License
 
 MIT
